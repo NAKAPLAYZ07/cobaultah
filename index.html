@@ -4,18 +4,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Happy Birthday!</title>
 
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>Friendship Wrapped | Juan</title>
 
 <style>
 :root {
-    --background: #f7f3ed;
-    --cream: #eee7dc;
-    --white: #fffdf9;
-    --text: #403a34;
-    --muted: #898078;
-    --accent: #b58b72;
+    --green: #1ed760;
+    --black: #121212;
+    --white: #ffffff;
 }
 
 * {
@@ -24,348 +20,510 @@
     box-sizing: border-box;
 }
 
-html {
-    scroll-behavior: smooth;
+html, body {
+    width: 100%;
+    height: 100%;
 }
 
 body {
-    background: var(--background);
-    color: var(--text);
-    font-family: 'DM Sans', sans-serif;
-    line-height: 1.7;
-}
-
-/* WELCOME SCREEN */
-.welcome-screen {
-    position: fixed;
-    inset: 0;
-    z-index: 200;
-    background: var(--background);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 25px;
-    transition: opacity 0.8s ease, visibility 0.8s ease;
-}
-
-.welcome-screen.hide {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-}
-
-.welcome-screen .small-text {
-    color: var(--accent);
-    font-size: 11px;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    margin-bottom: 20px;
-}
-
-.welcome-screen h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(45px, 9vw, 75px);
-    font-weight: 400;
-    line-height: 1.2;
-}
-
-.welcome-screen h1 span {
-    color: var(--accent);
-    font-style: italic;
-}
-
-.enter-button {
-    margin-top: 35px;
-    padding: 13px 30px;
-    background: transparent;
-    border: 1px solid var(--accent);
-    color: var(--text);
-    font-family: inherit;
-    font-size: 13px;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.enter-button:hover {
-    background: var(--accent);
+    background: var(--black);
     color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    overflow: hidden;
 }
 
-/* NAVIGATION */
-nav {
+.app {
+    width: 100%;
+    height: 100dvh;
+    position: relative;
+    overflow: hidden;
+}
+
+/* SLIDES */
+
+.slide {
+    position: absolute;
+    inset: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 115px 7% 175px;
+    display: none;
+    text-align: center;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255,255,255,.35) transparent;
+}
+
+.slide.active {
+    display: block;
+    animation: appear .45s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* TOP BAR */
+
+.top-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 20px 25px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 22px 8%;
-    border-bottom: 1px solid #e8e0d5;
+    z-index: 30;
+    background: linear-gradient(to bottom, rgba(0,0,0,.5), transparent);
 }
 
-.logo {
-    font-family: 'Playfair Display', serif;
-    font-size: 22px;
-}
-
-nav button {
-    border: none;
-    background: transparent;
-    color: var(--text);
-    cursor: pointer;
-    font-family: inherit;
+.top-logo {
     font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 2px;
 }
 
-/* HERO */
-.hero {
-    min-height: 85vh;
+.music-button {
+    border: 1px solid rgba(255,255,255,.5);
+    border-radius: 30px;
+    padding: 9px 15px;
+    background: rgba(0,0,0,.4);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* BOTTOM PROGRESS */
+
+.progress-area {
+    position: absolute;
+    bottom: 77px;
+    left: 25px;
+    right: 25px;
     display: flex;
-    flex-direction: column;
+    gap: 5px;
+    z-index: 31;
+    pointer-events: none;
+}
+
+.progress-segment {
+    flex: 1;
+    height: 4px;
+    background: rgba(255,255,255,.3);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-segment span {
+    display: block;
+    width: 0;
+    height: 100%;
+    background: var(--green);
+    transition: width .3s;
+}
+
+/* NAVIGATION */
+
+.navigation {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 17px 18px;
+    display: flex;
     justify-content: center;
     align-items: center;
-    text-align: center;
-    padding: 60px 20px;
+    gap: 18px;
+    z-index: 30;
+    background: linear-gradient(to top, rgba(18,18,18,.98), rgba(18,18,18,.88));
 }
+
+.nav-button {
+    border: 1px solid rgba(255,255,255,.5);
+    background: transparent;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.nav-button:hover {
+    background: white;
+    color: black;
+}
+
+.nav-button:disabled {
+    opacity: .3;
+    cursor: not-allowed;
+}
+
+.slide-counter {
+    font-size: 13px;
+    font-weight: bold;
+    min-width: 55px;
+    text-align: center;
+}
+
+/* TYPOGRAPHY */
 
 .eyebrow {
-    color: var(--accent);
-    letter-spacing: 4px;
-    font-size: 11px;
+    color: var(--green);
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 3px;
     text-transform: uppercase;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
 }
 
-.hero h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(48px, 9vw, 90px);
-    font-weight: 400;
-    line-height: 1.1;
+h1 {
+    font-size: clamp(42px, 8vw, 90px);
+    line-height: .98;
+    font-weight: 900;
+    margin: 0 auto 22px;
+    letter-spacing: -3px;
 }
 
-.hero h1 span {
-    color: var(--accent);
-    font-style: italic;
+h2 {
+    font-size: clamp(30px, 5vw, 55px);
+    font-weight: 900;
+    margin: 20px auto;
 }
 
-.hero p {
-    margin-top: 22px;
-    color: var(--muted);
-    font-size: 14px;
+p {
+    color: rgba(255,255,255,.85);
+    font-size: 17px;
+    line-height: 1.7;
+    max-width: 720px;
+    margin: 0 auto 18px;
 }
 
-.hero img {
-    width: min(320px, 80%);
-    height: 220px;
+.green {
+    color: var(--green);
+}
+
+.big-number {
+    font-size: clamp(65px, 12vw, 130px);
+    font-weight: 900;
+    color: var(--green);
+    line-height: 1;
+    margin: 25px auto;
+}
+
+/* PHOTOS */
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin: 30px auto;
+    max-width: 850px;
+    justify-items: center;
+}
+
+.photo-grid img {
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    height: auto;
     object-fit: cover;
-    border-radius: 3px;
-    margin-top: 38px;
+    border-radius: 14px;
+    transition: transform .3s;
 }
 
-/* GENERAL SECTIONS */
-.section {
-    padding: 80px 8%;
+.photo-grid img:hover {
+    transform: scale(1.03);
+}
+
+.two-photos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 600px;
+}
+
+.caption {
+    font-size: 13px;
+    color: rgba(255,255,255,.7);
+    margin-top: 8px;
+}
+
+.tag {
+    display: inline-block;
+    padding: 9px 15px;
+    border-radius: 30px;
+    background: rgba(255,255,255,.13);
+    margin: 5px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* GRADIENTS */
+
+.gradient-1 {
+    background: linear-gradient(135deg, #42275a, #734b6d, #121212);
+}
+
+.gradient-2 {
+    background: linear-gradient(135deg, #134e5e, #71b280, #121212);
+}
+
+.gradient-3 {
+    background: linear-gradient(135deg, #fc466b, #3f5efb, #121212);
+}
+
+.gradient-4 {
+    background: linear-gradient(135deg, #f12711, #f5af19, #121212);
+}
+
+.gradient-5 {
+    background: linear-gradient(135deg, #834d9b, #d04ed6, #121212);
+}
+
+.gradient-6 {
+    background: linear-gradient(135deg, #232526, #414345, #121212);
+}
+
+.gradient-7 {
+    background: linear-gradient(135deg, #11998e, #38ef7d, #121212);
+}
+
+.gradient-8 {
+    background: linear-gradient(135deg, #4568dc, #b06ab3, #121212);
+}
+
+.gradient-9 {
+    background: linear-gradient(135deg, #ee0979, #ff6a00, #121212);
+}
+
+.gradient-10 {
+    background: linear-gradient(135deg, #614385, #516395, #121212);
+}
+
+.gradient-11 {
+    background: linear-gradient(135deg, #141e30, #243b55, #121212);
+}
+
+/* INTRO */
+
+.intro-content {
+    padding-top: 7vh;
+}
+
+.start-button {
+    background: var(--green);
+    color: black;
+    border: none;
+    padding: 16px 28px;
+    border-radius: 35px;
+    font-weight: 900;
+    font-size: 15px;
+    cursor: pointer;
+    margin: 15px auto;
+}
+
+.start-button:hover {
+    transform: scale(1.05);
+}
+
+.intro-photo {
+    width: 100%;
+    max-width: 320px;
+    aspect-ratio: 9 / 16;
+    object-fit: cover;
+    border-radius: 15px;
+    margin: 15px auto;
+    display: block;
+}
+
+/* FIRST INTERACTION */
+
+.first-photo {
+    width: 100%;
+    max-width: 320px;
+    aspect-ratio: 9 / 16;
+    object-fit: cover;
+    border-radius: 16px;
+    margin: 25px auto;
+    display: block;
+}
+
+/* VIDEO */
+
+.video-container {
+    max-width: 750px;
+    margin: 25px auto;
+}
+
+.video-container video {
+    width: 100%;
+    max-height: 430px;
+    border-radius: 15px;
+    background: black;
+}
+
+/* LANDSCAPE PHOTOS */
+
+.landscape-photo {
+    width: 100%;
+    max-width: 650px;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 15px;
+    margin: 20px auto;
+    display: block;
+}
+
+/* ENVELOPE */
+
+.envelope-area {
+    margin-top: 35px;
     text-align: center;
 }
 
-.section-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 38px;
-    font-weight: 400;
-    margin-bottom: 12px;
-}
-
-.section-subtitle {
-    color: var(--muted);
-    font-size: 13px;
-    margin-bottom: 40px;
-}
-
-/* GALLERY */
-.gallery {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-    max-width: 1000px;
-    margin: auto;
-}
-
-.gallery img {
-    width: 100%;
-    height: 300px;
-    object-fit: cover;
+.envelope {
+    position: relative;
+    width: 230px;
+    height: 145px;
+    background: #e63946;
+    margin: 30px auto;
     cursor: pointer;
-    transition: transform 0.3s ease;
-    border-radius: 3px;
+    border-radius: 5px;
+    transition: transform .3s;
 }
 
-.gallery img:hover {
-    transform: scale(1.025);
+.envelope:hover {
+    transform: scale(1.06);
 }
 
-/* LIGHTBOX */
-.lightbox {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.9);
-    z-index: 100;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-}
-
-.lightbox img {
-    max-width: 90%;
-    max-height: 85vh;
-    object-fit: contain;
-}
-
-.lightbox .close {
+.envelope:before {
+    content: "";
     position: absolute;
-    top: 20px;
-    right: 30px;
-    color: white;
-    font-size: 35px;
-    cursor: pointer;
+    top: 0;
+    left: 0;
+    border-left: 115px solid transparent;
+    border-right: 115px solid transparent;
+    border-top: 85px solid #ff758f;
+    transform-origin: top;
+    transition: transform .6s;
+    z-index: 3;
 }
 
-/* LETTER */
-.letter-section {
-    background: var(--cream);
+.envelope.open:before {
+    transform: rotateX(180deg);
+}
+
+.envelope:after {
+    content: "♥";
+    position: absolute;
+    top: 58px;
+    left: 0;
+    right: 0;
+    font-size: 38px;
+    color: white;
+    z-index: 2;
 }
 
 .letter {
-    max-width: 650px;
-    margin: auto;
-    background: var(--white);
-    padding: 40px;
+    display: none;
+    max-width: 700px;
+    margin: 25px auto;
+    padding: 30px;
+    background: #fff8e7;
+    color: #222;
+    border-radius: 10px;
     text-align: left;
-    border-radius: 3px;
-}
-
-.letter h3 {
-    font-family: 'Playfair Display', serif;
-    font-size: 26px;
-    font-weight: 400;
-    margin-bottom: 20px;
+    line-height: 1.8;
+    animation: appear .8s ease;
 }
 
 .letter p {
-    color: #716960;
-    font-size: 14px;
-    margin-bottom: 16px;
+    color: #333;
+    font-size: 16px;
 }
 
-.read-more {
-    display: block;
-    margin: 25px auto 0;
-    padding: 12px 28px;
-    border: 1px solid var(--accent);
-    background: transparent;
-    color: var(--text);
-    cursor: pointer;
-    font-family: inherit;
-    transition: 0.3s;
-}
-
-.read-more:hover {
-    background: var(--accent);
-    color: white;
-}
-
-.hidden-message {
-    display: none;
-}
-
-/* GIFT */
-.gift-section {
-    padding: 90px 20px;
-    text-align: center;
-}
-
-.gift {
-    font-size: 85px;
-    cursor: pointer;
-    display: inline-block;
-    margin: 25px 0;
-    transition: transform 0.3s;
-}
-
-.gift:hover {
-    transform: scale(1.12) rotate(-5deg);
-}
-
-.gift-message {
-    display: none;
-    max-width: 500px;
-    margin: 20px auto 0;
-    padding: 25px;
-    background: var(--cream);
-    border-radius: 3px;
-    font-family: 'Playfair Display', serif;
-    font-size: 21px;
-}
-
-/* MUSIC BUTTON */
-.music-button {
-    position: fixed;
-    bottom: 22px;
-    right: 22px;
-    z-index: 50;
-    border: none;
-    background: var(--text);
-    color: white;
-    padding: 13px 18px;
-    border-radius: 30px;
-    cursor: pointer;
-    font-family: inherit;
-    font-size: 12px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
-}
-
-footer {
-    text-align: center;
-    padding: 30px 15px;
-    color: var(--muted);
-    font-size: 11px;
-    border-top: 1px solid #e8e0d5;
+.letter h2 {
+    color: #c03950;
+    font-size: 30px;
 }
 
 /* MOBILE */
-@media (max-width: 700px) {
-    nav {
-        padding: 18px 6%;
+
+@media(max-width:700px) {
+    .top-bar {
+        padding: 16px;
     }
 
-    .gallery {
-        grid-template-columns: repeat(2, 1fr);
+    .top-logo {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .music-button {
+        font-size: 11px;
+        padding: 8px 11px;
+    }
+
+    .slide {
+        padding: 100px 18px 160px;
+    }
+
+    h1 {
+        letter-spacing: -2px;
+    }
+
+    p {
+        font-size: 15px;
+    }
+
+    .photo-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 10px;
     }
 
-    .gallery img {
-        height: 200px;
+    .photo-grid img {
+        aspect-ratio: 9 / 16;
+        height: auto;
     }
 
-    .section {
-        padding: 65px 6%;
+    .progress-area {
+        left: 17px;
+        right: 17px;
+        bottom: 67px;
     }
 
-    .section-title {
-        font-size: 32px;
+    .navigation {
+        gap: 9px;
+        padding: 12px 8px;
+    }
+
+    .nav-button {
+        padding: 9px 14px;
+        font-size: 11px;
+    }
+
+    .slide-counter {
+        font-size: 11px;
+        min-width: 45px;
+    }
+
+    .envelope {
+        width: 190px;
+        height: 125px;
+    }
+
+    .envelope:before {
+        border-left-width: 95px;
+        border-right-width: 95px;
+        border-top-width: 75px;
     }
 
     .letter {
-        padding: 25px;
-    }
-}
-
-@media (max-width: 380px) {
-    .gallery {
-        grid-template-columns: 1fr;
-    }
-
-    .gallery img {
-        height: 260px;
+        padding: 20px;
     }
 }
 </style>
@@ -373,227 +531,748 @@ footer {
 
 <body>
 
-<!-- WELCOME SCREEN -->
-<div class="welcome-screen" id="welcomeScreen">
-    <div class="small-text">A little surprise awaits</div>
+<div class="app">
 
-    <h1>For You,<br><span>[Name] ♡</span></h1>
+<div class="top-bar">
+    <div class="top-logo">● FRIENDSHIP WRAPPED</div>
 
-    <button class="enter-button" onclick="enterWebsite()">
-        Tap to Enter ♡
+    <button class="music-button" id="musicButton"
+            onclick="toggleMusic()">
+        ♫ MUSIC ON
     </button>
 </div>
 
-<!-- NAVIGATION -->
-<nav>
-    <div class="logo">A Little Celebration ♡</div>
+<!-- PAGE 1: INTRO -->
 
-    <button onclick="document.getElementById('gallery').scrollIntoView()">
-        Our Memories ↓
-    </button>
-</nav>
+<section class="slide gradient-1 active">
 
-<!-- HERO -->
-<section class="hero">
-    <div class="eyebrow">A special day for someone special</div>
+    <div class="intro-content">
 
-    <h1>Happy Birthday,<br><span>[Name]</span></h1>
+        <div class="eyebrow">YOUR FRIENDSHIP WRAPPED</div>
 
-    <p>Today is all about celebrating you.</p>
+        <h1>
+            JUAN'S<br>
+            <span class="green">EDITION.</span>
+        </h1>
 
-    <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=800"
-         alt="Birthday celebration">
+        <p>
+            A collection of memories, unforgettable moments,
+            inside jokes, and everything in between.
+        </p>
+
+        <p>One friendship. Countless memories.</p>
+
+        <img src="images/intro.jpg"
+             alt="Our friendship"
+             class="intro-photo">
+
+        <button class="start-button"
+                onclick="startExperience()">
+            START OUR WRAPPED →
+        </button>
+
+    </div>
+
 </section>
 
-<!-- GALLERY -->
-<section class="section" id="gallery">
-    <h2 class="section-title">Little Moments</h2>
+<!-- PAGE 2: FIRST INTERACTION -->
 
-    <p class="section-subtitle">
-        Some memories that deserve to be remembered.
+<section class="slide gradient-2">
+
+    <div class="eyebrow">OUR STORY BEGAN HERE</div>
+
+    <h1>THE FIRST<br>HELLO.</h1>
+
+    <p>
+        Every great friendship starts somewhere.
+        And ours started with one interaction
+        that eventually became 1,408 days of memories.
     </p>
 
-    <div class="gallery">
-        <img src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?w=700"
-             alt="Memory 1" onclick="openPhoto(this.src)">
+    <div class="big-number">1,408</div>
 
-        <img src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?w=700"
-             alt="Memory 2" onclick="openPhoto(this.src)">
+    <h2>DAYS AND COUNTING.</h2>
 
-        <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=700"
-             alt="Memory 3" onclick="openPhoto(this.src)">
+    <p>
+        From our very first interaction to January 4,
+        your birthday. Look how far we've come.
+    </p>
 
-        <img src="https://images.unsplash.com/photo-1529636798458-92182e662485?w=700"
-             alt="Memory 4" onclick="openPhoto(this.src)">
+    <img src="images/first-interaction.jpg"
+         alt="Our first interaction"
+         class="first-photo">
 
-        <img src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?w=700"
-             alt="Memory 5" onclick="openPhoto(this.src)">
+    <div class="tag">DAY ONE → JANUARY 4</div>
 
-        <img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?w=700"
-             alt="Memory 6" onclick="openPhoto(this.src)">
-    </div>
 </section>
 
-<!-- LIGHTBOX -->
-<div class="lightbox" id="lightbox" onclick="closePhoto()">
-    <span class="close">&times;</span>
-    <img id="lightboxImage" src="" alt="Expanded memory">
-</div>
+<!-- PAGE 3: STATISTICS -->
 
-<!-- LETTER -->
-<section class="section letter-section">
-    <h2 class="section-title">A Letter For You</h2>
+<section class="slide gradient-3">
 
-    <p class="section-subtitle">A few words from the heart.</p>
+    <div class="eyebrow">01 / THE STATISTICS</div>
 
-    <div class="letter">
-        <h3>Dear [Name],</h3>
+    <h1>THE NUMBERS<br>DON'T LIE.</h1>
 
-        <p>
-            Happy birthday! I hope today brings you as much happiness
-            as you bring to the people around you.
-        </p>
+    <p>
+        Some friendships are measured in years.
+        Ours is measured in memories.
+    </p>
 
-        <p>
-            I'm grateful for all the memories, laughter, and little
-            moments we've shared. You deserve all the wonderful things
-            life has to offer.
-        </p>
+    <div class="big-number">∞</div>
 
-        <div class="hidden-message" id="hiddenLetter">
-            <p>
-                May this new chapter bring you endless opportunities,
-                beautiful memories, good health, and reasons to smile.
-            </p>
+    <h2>UNLIMITED MEMORIES</h2>
 
-            <p>
-                Never forget how special you are. Keep being yourself,
-                keep chasing your dreams, and never stop shining.
-            </p>
+    <div class="photo-grid two-photos">
 
-            <p>
-                Wishing you nothing but the best, today and always.
-            </p>
+        <img src="images/stats-1.jpg" alt="Statistics photo 1">
 
-            <p>With love ♡</p>
+        <img src="images/stats-2.jpg" alt="Statistics photo 2">
+
+    </div>
+
+</section>
+
+<!-- PAGE 4: THE DUO -->
+
+<section class="slide gradient-4">
+
+    <div class="eyebrow">02 / THE ICONIC DUO</div>
+
+    <h1>BETTER<br>TOGETHER.</h1>
+
+    <p>
+        Every legendary duo has a story.
+        Here's ours. Different personalities,
+        same chaotic energy.
+    </p>
+
+    <div class="photo-grid">
+
+        <img src="images/duo-1.jpg" alt="Duo photo 1">
+
+        <img src="images/duo-2.jpg" alt="Duo photo 2">
+
+        <img src="images/duo-3.jpg" alt="Duo photo 3">
+
+    </div>
+
+    <div>
+        <span class="tag">ICONIC DUO</span>
+        <span class="tag">UNMATCHED ENERGY</span>
+        <span class="tag">PARTNERS IN CRIME</span>
+    </div>
+
+</section>
+
+<!-- PAGE 5: MEMORIES -->
+
+<section class="slide gradient-5">
+
+    <div class="eyebrow">03 / TOP-TIER MEMORIES</div>
+
+    <h1>CORE<br>MEMORIES.</h1>
+
+    <p>
+        The moments that make us laugh whenever
+        we look back. Some things are simply unforgettable.
+    </p>
+
+    <div class="photo-grid">
+
+        <img src="images/memory-1.jpg" alt="Memory 1">
+
+        <img src="images/memory-2.jpg" alt="Memory 2">
+
+        <img src="images/memory-3.jpg" alt="Memory 3">
+
+    </div>
+
+    <h2>MORE MEMORIES TO COME.</h2>
+
+</section>
+
+<!-- PAGE 6: INSIDE JOKES -->
+
+<section class="slide gradient-6">
+
+    <div class="eyebrow">04 / INSIDE JOKES</div>
+
+    <h1>YOU HAD<br>TO BE THERE.</h1>
+
+    <p>
+        The jokes that make absolutely no sense
+        to anyone else. And honestly,
+        that's what makes them special.
+    </p>
+
+    <div class="photo-grid two-photos">
+
+        <img src="images/joke-1.jpg" alt="Inside joke 1">
+
+        <img src="images/joke-2.jpg" alt="Inside joke 2">
+
+    </div>
+
+    <div>
+        <span class="tag">NO CONTEXT NEEDED</span>
+        <span class="tag">ONLY WE UNDERSTAND</span>
+    </div>
+
+</section>
+
+<!-- PAGE 7: VIDEO ARCHIVE -->
+
+<section class="slide gradient-7">
+
+    <div class="eyebrow">05 / THE VIDEO ARCHIVE</div>
+
+    <h1>CAUGHT<br>IN 4K.</h1>
+
+    <p>
+        Pictures are great. Videos are even better.
+        Here's one moment worth keeping forever.
+    </p>
+
+    <div class="video-container">
+
+        <video id="memoryVideo"
+               controls
+               playsinline
+               preload="metadata"
+               poster="images/video-cover.jpg">
+
+            <source src="videos/funny-moment.mp4"
+                    type="video/mp4">
+
+            Your browser does not support this video.
+
+        </video>
+
+    </div>
+
+</section>
+
+<!-- PAGE 8: ICONIC MOMENT -->
+
+<section class="slide gradient-8">
+
+    <div class="eyebrow">06 / THE ICONIC MOMENT</div>
+
+    <h1>ONE FOR<br>THE HISTORY BOOKS.</h1>
+
+    <p>
+        Out of all the moments we've shared,
+        this one deserves its own spotlight.
+    </p>
+
+    <img src="images/iconic.jpg"
+         alt="Our iconic moment"
+         class="landscape-photo">
+
+    <h2>NEVER FORGET THIS ONE.</h2>
+
+</section>
+
+<!-- PAGE 9: SOUNDTRACK -->
+
+<section class="slide gradient-9">
+
+    <div class="eyebrow">07 / THE SOUNDTRACK</div>
+
+    <h1>OUR<br>UNOFFICIAL OST.</h1>
+
+    <p>
+        Every friendship has a soundtrack.
+        These songs remind us of the moments we've shared.
+    </p>
+
+    <img src="images/soundtrack.jpg"
+         alt="Our soundtrack"
+         class="landscape-photo">
+
+    <div>
+        <span class="tag">OUR SONGS</span>
+        <span class="tag">GOOD VIBES</span>
+        <span class="tag">CORE MEMORIES</span>
+    </div>
+
+</section>
+
+<!-- PAGE 10: APPRECIATION -->
+
+<section class="slide gradient-10">
+
+    <div class="eyebrow">08 / APPRECIATION</div>
+
+    <h1>MORE THAN<br>JUST A FRIEND.</h1>
+
+    <p>
+        Thank you for the laughs, the memories,
+        the random conversations, and all the moments
+        that made life a little more fun.
+    </p>
+
+    <div class="photo-grid two-photos">
+
+        <img src="images/appreciation-1.jpg"
+             alt="Appreciation photo 1">
+
+        <img src="images/appreciation-2.jpg"
+             alt="Appreciation photo 2">
+
+    </div>
+
+    <h2>GRATEFUL FOR YOU.</h2>
+
+</section>
+
+<!-- PAGE 11: BIRTHDAY FINALE -->
+
+<section class="slide gradient-11">
+
+    <div class="eyebrow">09 / THE GRAND FINALE</div>
+
+    <h1>
+        HAPPY<br>
+        <span class="green">BIRTHDAY,</span><br>
+        JUAN.
+    </h1>
+
+    <img src="images/birthday.jpg"
+         alt="Happy birthday Juan"
+         class="intro-photo">
+
+    <div class="envelope-area">
+
+        <h2>A LITTLE LETTER FOR YOU.</h2>
+
+        <p>Tap the envelope to open your birthday message.</p>
+
+        <div class="envelope"
+             id="envelope"
+             onclick="openEnvelope()">
         </div>
 
-        <button class="read-more" onclick="toggleLetter()" id="letterButton">
-            Read More
-        </button>
+        <div class="letter" id="birthdayLetter">
+
+            <h2>Dear Juan,</h2>
+
+            <p>
+                Happy birthday! I hope this year brings you
+                happiness, success, and countless unforgettable
+                experiences.
+            </p>
+
+            <p>
+                Thank you for being an amazing friend and for
+                all the memories we've made together. From the
+                random moments to the unforgettable adventures,
+                I'm genuinely grateful to have you in my life.
+            </p>
+
+            <p>
+                I hope we continue making more memories,
+                laughing at stupid jokes, and creating stories
+                that we'll look back on years from now.
+            </p>
+
+            <p>
+                Wishing you nothing but the best.
+                Stay awesome, and enjoy your special day!
+            </p>
+
+            <p><strong>Happy birthday once again! ❤️</strong></p>
+
+            <p style="text-align:right">
+                Your friend,<br>
+                Darrel
+            </p>
+
+        </div>
+
     </div>
+
+    <button class="start-button"
+            onclick="replayWrapped()">
+        ↻ REPLAY OUR WRAPPED
+    </button>
+
 </section>
 
-<!-- GIFT -->
-<section class="gift-section">
-    <h2 class="section-title">One More Surprise...</h2>
+<!-- BOTTOM PROGRESS -->
 
-    <p class="section-subtitle">
-        There's a little something waiting for you.
-    </p>
+<div class="progress-area" id="progressArea"></div>
 
-    <div class="gift" onclick="openGift()">🎁</div>
+<!-- BOTTOM NAVIGATION -->
 
-    <p style="color: var(--muted); font-size: 12px;">
-        Tap the gift to open it!
-    </p>
+<div class="navigation">
 
-    <div class="gift-message" id="giftMessage">
-        Surprise! ♡
-        <br><br>
-        Your gift is a reminder that you deserve happiness,
-        love, and everything beautiful in this world.
-        <br><br>
-        Happy Birthday!
+    <button class="nav-button"
+            id="previousButton"
+            onclick="changeSlide(-1)">
+        ← BACK
+    </button>
+
+    <div class="slide-counter" id="slideCounter">
+        01 / 11
     </div>
-</section>
 
-<footer>
-    Made with love, just for you ♡
-</footer>
+    <button class="nav-button"
+            id="nextButton"
+            onclick="changeSlide(1)">
+        NEXT →
+    </button>
 
-<!-- BACKGROUND MUSIC -->
-<audio id="birthdayMusic" loop preload="auto">
-    <source src="birthday-song.mp3" type="audio/mpeg">
-</audio>
+</div>
 
-<button class="music-button" onclick="toggleMusic()" id="musicButton">
-    ♫ Pause Music
-</button>
+</div>
+
+<!-- AUDIO PLAYER -->
+
+<audio id="backgroundMusic" loop preload="auto"></audio>
 
 <script>
 
-// ENTER WEBSITE AND START MUSIC
-function enterWebsite() {
-    const music = document.getElementById("birthdayMusic");
-    const welcome = document.getElementById("welcomeScreen");
-    const button = document.getElementById("musicButton");
+/* ELEMENTS */
 
-    // Start music after visitor taps
-    music.play().then(() => {
-        button.innerHTML = "♫ Pause Music";
-    }).catch(() => {
-        button.innerHTML = "♫ Play Music";
+const slides = document.querySelectorAll(".slide");
+
+const audio = document.getElementById("backgroundMusic");
+
+const video = document.getElementById("memoryVideo");
+
+let currentSlide = 0;
+
+let musicEnabled = true;
+
+let experienceStarted = false;
+
+let currentTrack = "";
+
+
+/* MUSIC FOR EACH SECTION */
+
+const sectionMusic = {
+
+    0: "music/01-intro.mp3",
+
+    1: "music/02-first-interaction.mp3",
+
+    2: "music/03-statistics.mp3",
+
+    3: "music/04-the-duo.mp3",
+
+    4: "music/05-memories.mp3",
+
+    5: "music/06-inside-jokes.mp3",
+
+    6: "music/07-videos.mp3",
+
+    7: "music/08-iconic-moment.mp3",
+
+    8: "music/09-soundtrack.mp3",
+
+    9: "music/10-appreciation.mp3",
+
+    10: "music/11-birthday-finale.mp3"
+
+};
+
+
+/* VOLUME SETTINGS */
+
+const NORMAL_MUSIC_VOLUME = 0.65;
+
+const VIDEO_SECTION_MUSIC_VOLUME = 0.12;
+
+const VIDEO_VOLUME = 1.0;
+
+video.volume = VIDEO_VOLUME;
+
+
+/* MUSIC BUTTON */
+
+function updateMusicButton() {
+
+    document.getElementById("musicButton").textContent =
+
+        musicEnabled ? "♫ MUSIC ON" : "♫ MUSIC OFF";
+
+}
+
+
+/* START EXPERIENCE */
+
+function startExperience() {
+
+    if (experienceStarted) return;
+
+    experienceStarted = true;
+
+    musicEnabled = true;
+
+    updateMusicButton();
+
+    // Navigate to the first interaction page
+    changeSlide(1);
+
+    // Start the corresponding section music
+    playSectionMusic(currentSlide);
+
+}
+
+
+/* PLAY SECTION MUSIC */
+
+function playSectionMusic(slideIndex) {
+
+    if (!musicEnabled || !experienceStarted) return;
+
+    const track = sectionMusic[slideIndex];
+
+    if (!track) return;
+
+    const desiredVolume =
+
+        slideIndex === 6
+
+            ? VIDEO_SECTION_MUSIC_VOLUME
+
+            : NORMAL_MUSIC_VOLUME;
+
+    audio.volume = desiredVolume;
+
+    if (currentTrack !== track) {
+
+        currentTrack = track;
+
+        audio.src = track;
+
+        audio.load();
+
+    }
+
+    audio.play().catch(error => {
+
+        console.log("Music playback requires user interaction:", error);
+
     });
 
-    // Hide welcome screen
-    welcome.classList.add("hide");
 }
 
-// MUSIC PLAY / PAUSE
+
+/* TOGGLE MUSIC */
+
 function toggleMusic() {
-    const music = document.getElementById("birthdayMusic");
-    const button = document.getElementById("musicButton");
 
-    if (music.paused) {
-        music.play().then(() => {
-            button.innerHTML = "♫ Pause Music";
-        }).catch(() => {
-            button.innerHTML = "♫ Play Music";
-        });
+    musicEnabled = !musicEnabled;
+
+    if (musicEnabled) {
+
+        if (!experienceStarted) {
+
+            experienceStarted = true;
+
+        }
+
+        playSectionMusic(currentSlide);
+
     } else {
-        music.pause();
-        button.innerHTML = "♫ Play Music";
+
+        audio.pause();
+
     }
+
+    updateMusicButton();
+
 }
 
-// PHOTO LIGHTBOX
-function openPhoto(src) {
-    document.getElementById("lightboxImage").src = src;
-    document.getElementById("lightbox").style.display = "flex";
+
+/* CREATE PROGRESS BARS */
+
+function createProgressBars() {
+
+    const progressArea = document.getElementById("progressArea");
+
+    progressArea.innerHTML = "";
+
+    slides.forEach(() => {
+
+        const segment = document.createElement("div");
+
+        segment.className = "progress-segment";
+
+        const fill = document.createElement("span");
+
+        segment.appendChild(fill);
+
+        progressArea.appendChild(segment);
+
+    });
+
 }
 
-function closePhoto() {
-    document.getElementById("lightbox").style.display = "none";
+
+/* UPDATE INTERFACE */
+
+function updateInterface() {
+
+    document.getElementById("slideCounter").textContent =
+
+        String(currentSlide + 1).padStart(2, "0") +
+
+        " / " +
+
+        String(slides.length).padStart(2, "0");
+
+
+    document.getElementById("previousButton").disabled =
+
+        currentSlide === 0;
+
+
+    document.getElementById("nextButton").disabled =
+
+        currentSlide === slides.length - 1;
+
+
+    const segments = document.querySelectorAll(".progress-segment span");
+
+    segments.forEach((segment, index) => {
+
+        segment.style.width =
+
+            index <= currentSlide ? "100%" : "0%";
+
+    });
+
 }
 
-// BIRTHDAY LETTER
-function toggleLetter() {
-    const letter = document.getElementById("hiddenLetter");
-    const button = document.getElementById("letterButton");
 
-    if (letter.style.display === "block") {
-        letter.style.display = "none";
-        button.innerHTML = "Read More";
-    } else {
+/* CHANGE SLIDE */
+
+function changeSlide(direction) {
+
+    const nextSlide = currentSlide + direction;
+
+    if (nextSlide < 0 || nextSlide >= slides.length) return;
+
+    slides[currentSlide].classList.remove("active");
+
+    // Pause and reset video when leaving video page
+    if (currentSlide === 6) {
+
+        video.pause();
+
+        video.currentTime = 0;
+
+    }
+
+    currentSlide = nextSlide;
+
+    slides[currentSlide].classList.add("active");
+
+    slides[currentSlide].scrollTop = 0;
+
+    updateInterface();
+
+    if (experienceStarted && musicEnabled) {
+
+        playSectionMusic(currentSlide);
+
+    }
+
+}
+
+
+/* KEYBOARD NAVIGATION */
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "ArrowRight") {
+
+        changeSlide(1);
+
+    }
+
+    if (event.key === "ArrowLeft") {
+
+        changeSlide(-1);
+
+    }
+
+});
+
+
+/* ENVELOPE */
+
+function openEnvelope() {
+
+    const envelope = document.getElementById("envelope");
+
+    const letter = document.getElementById("birthdayLetter");
+
+    if (letter.style.display === "block") return;
+
+    envelope.classList.add("open");
+
+    setTimeout(() => {
+
+        envelope.style.display = "none";
+
         letter.style.display = "block";
-        button.innerHTML = "Read Less";
-    }
+
+    }, 650);
+
 }
 
-// GIFT BOX
-function openGift() {
-    const message = document.getElementById("giftMessage");
-    const gift = document.querySelector(".gift");
 
-    if (message.style.display === "block") {
-        message.style.display = "none";
-        gift.innerHTML = "🎁";
-    } else {
-        message.style.display = "block";
-        gift.innerHTML = "🎉";
+/* REPLAY */
+
+function replayWrapped() {
+
+    slides[currentSlide].classList.remove("active");
+
+    if (currentSlide === 6) {
+
+        video.pause();
+
+        video.currentTime = 0;
+
     }
+
+    currentSlide = 0;
+
+    slides[currentSlide].classList.add("active");
+
+    slides[currentSlide].scrollTop = 0;
+
+    // Reset envelope
+    document.getElementById("envelope").style.display = "block";
+
+    document.getElementById("envelope").classList.remove("open");
+
+    document.getElementById("birthdayLetter").style.display = "none";
+
+    updateInterface();
+
+    if (experienceStarted && musicEnabled) {
+
+        playSectionMusic(currentSlide);
+
+    }
+
 }
+
+
+/* INITIALIZE */
+
+createProgressBars();
+
+updateInterface();
+
+updateMusicButton();
 
 </script>
 
